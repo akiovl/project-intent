@@ -6,7 +6,6 @@ from __future__ import annotations
 import argparse
 import json
 import posixpath
-import shutil
 import sys
 from pathlib import Path, PurePosixPath
 
@@ -31,6 +30,16 @@ def inside(path: Path, root: Path) -> bool:
         return True
     except ValueError:
         return False
+
+
+def colliding_output_paths(targets: list[Path]) -> list[tuple[Path, Path]]:
+    normalized = [path.resolve() for path in targets]
+    collisions: list[tuple[Path, Path]] = []
+    for index, left in enumerate(normalized):
+        for right in normalized[index + 1 :]:
+            if left == right or left in right.parents or right in left.parents:
+                collisions.append((left, right))
+    return collisions
 
 
 def main() -> int:
@@ -75,6 +84,12 @@ def main() -> int:
         intent_root / "foundation" / "standing-decisions.md",
         intent_root.joinpath(*contract_rel.parts) / "README.md",
     ]
+    collisions = colliding_output_paths(targets)
+    if collisions:
+        print("Selected output paths collide:", file=sys.stderr)
+        for left, right in collisions:
+            print(f"  {left} conflicts with {right}", file=sys.stderr)
+        return 2
     conflicts = [str(path) for path in targets if path.exists() or path.is_symlink()]
     if conflicts:
         print("Refusing to overwrite existing paths:", file=sys.stderr)
@@ -188,10 +203,9 @@ TODO: Replace this starter index with domains based on real reasons intent chang
         validator_source = Path(__file__).resolve().parent.parent / "assets" / "check_project_intent.py"
         if not validator_source.is_file():
             raise FileNotFoundError(f"Bundled validator is missing: {validator_source}")
-        checker_path.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(validator_source, checker_path)
-        checker_path.chmod(0o755)
+        write_new(checker_path, validator_source.read_text(encoding="utf-8"))
         created.append(checker_path)
+        checker_path.chmod(0o755)
     except Exception as error:
         for path in reversed(created):
             if path.is_file() or path.is_symlink():

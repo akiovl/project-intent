@@ -8,6 +8,7 @@
   },
   "homepage": "https://github.com/akiovl/project-intent",
   "repository": "https://github.com/akiovl/project-intent",
+  "license": "MIT",
   "keywords": [
     "project-intent",
     "documentation",

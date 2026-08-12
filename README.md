@@ -59,7 +59,13 @@ codex plugin add project-intent@project-intent
 
 ## Development validation
 
-From a checkout of this repository, validate the plugin with Codex's bundled plugin-creator validator:
+Run the scaffold regression tests:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+Then validate the plugin with Codex's bundled plugin-creator validator:
 
 ```bash
 uv run --with pyyaml python \
@@ -68,3 +74,7 @@ uv run --with pyyaml python \
 ```
 
 The skill folders can be validated individually with `quick_validate.py` from Codex's bundled `skill-creator` skill.
+
+## License
+
+MIT
