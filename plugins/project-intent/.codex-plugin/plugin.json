@@ -1,0 +1,33 @@
+{
+  "name": "project-intent",
+  "version": "0.1.0",
+  "description": "Create and maintain authoritative, implementation-independent project intent.",
+  "author": {
+    "name": "Thomas",
+    "url": "https://github.com/akiovl"
+  },
+  "homepage": "https://github.com/akiovl/project-intent",
+  "repository": "https://github.com/akiovl/project-intent",
+  "keywords": [
+    "project-intent",
+    "documentation",
+    "governance",
+    "codex-skills"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Project Intent",
+    "shortDescription": "Create and maintain authoritative project intent.",
+    "longDescription": "Bootstrap an implementation-independent source of truth, then keep repository work aligned with its contracts and standing decisions.",
+    "developerName": "Thomas",
+    "category": "Productivity",
+    "capabilities": [
+      "Write"
+    ],
+    "websiteURL": "https://github.com/akiovl/project-intent",
+    "defaultPrompt": [
+      "Bootstrap authoritative project intent for this repository.",
+      "Audit this change against the repository's project intent."
+    ]
+  }
+}

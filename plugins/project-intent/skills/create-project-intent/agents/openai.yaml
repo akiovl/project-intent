@@ -1,0 +1,6 @@
+interface:
+  display_name: "Create Project Intent"
+  short_description: "Bootstrap authoritative intent for any project"
+  default_prompt: "Use $create-project-intent to create an authoritative project-intent system for this repository."
+policy:
+  allow_implicit_invocation: false
