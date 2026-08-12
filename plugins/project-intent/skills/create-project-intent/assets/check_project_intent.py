@@ -200,7 +200,7 @@ def main() -> int:
                 if path.name.lower() == "readme.md":
                     continue
                 if path.resolve() not in direct:
-                    errors.append(f"Coverage map must directly link contract leaf: {path.relative_to(repo_root)}")
+                    errors.append(f"Capability map must directly link behavior leaf: {path.relative_to(repo_root)}")
 
     return report(errors, len(markdown_files))
 

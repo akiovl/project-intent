@@ -50,6 +50,16 @@ Rewrite technical evidence into meaning:
 
 Retain a provider, protocol, file format, command name, or technical constraint only when it is itself part of the project's externally binding contract.
 
+## Compress for the next reader
+
+The bootstrap is where the repository-wide mapping cost is paid. Preserve its durable conclusions, not the investigation transcript.
+
+- State the smallest mental model that lets a cold-start reader navigate correctly.
+- Prefer one authoritative explanation plus links over repeated summaries.
+- Record what a capability means, not every file that participates in it.
+- Add a source pointer only when it materially helps a future reader find mechanics; do not maintain a second architecture inventory inside intent.
+- Keep uncertainty and unresolved contradictions outside accepted intent so future agents do not spend context separating current truth from proposals.
+
 ## Identify standing decisions
 
 A rule belongs in standing decisions when at least one is true:

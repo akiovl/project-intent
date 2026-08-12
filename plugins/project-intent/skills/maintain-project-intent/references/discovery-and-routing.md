@@ -56,12 +56,23 @@ Do not assume directories named `frontend` and `backend`. Locate semantic roles:
 
 - **Foundation:** purpose, outcomes, stakeholders, vocabulary, boundaries, non-goals.
 - **Standing decisions:** protected rules that must not regress incidentally.
-- **Coverage:** inventory of every current externally meaningful surface, interface, output, workflow, or operational entry point.
+- **Capability map (manifest field `coverage`):** inventory of every current externally meaningful surface, interface, output, workflow, or operational entry point.
 - **Contract leaves:** the specific intended behavior for one coherent capability or experience.
 - **Relationships:** links between contracts that must change or be read together.
 - **Maintenance:** repository rules and automated checks keeping the library authoritative.
 
 The project's names may differ. Follow the entrypoint and maps rather than guessing from folder names.
+
+## Context-efficient orientation
+
+Use the intent library to avoid rebuilding the same whole-repository model on every task:
+
+1. Read the entrypoint for purpose, audience, vocabulary, and major capability areas.
+2. Use the capability map to select the relevant behavior leaf.
+3. Use relationships only when the task crosses a documented boundary.
+4. Inspect targeted source and tests for mechanics and proof.
+
+Do not treat token reduction as permission to skip necessary evidence. The savings should come from avoiding unrelated discovery and duplicated explanations, not from guessing about implementation.
 
 ## Missing system fast path
 

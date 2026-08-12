@@ -1,7 +1,7 @@
 {
   "name": "project-intent",
-  "version": "0.1.0",
-  "description": "Create and maintain authoritative, implementation-independent project intent.",
+  "version": "0.2.0",
+  "description": "Create and maintain a plain-English semantic twin of a codebase for vibe coders and AI agents.",
   "author": {
     "name": "Thomas",
     "url": "https://github.com/akiovl"
@@ -11,6 +11,9 @@
   "license": "MIT",
   "keywords": [
     "project-intent",
+    "plain-english",
+    "vibe-coding",
+    "agent-context",
     "documentation",
     "governance",
     "codex-skills"
@@ -18,8 +21,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Project Intent",
-    "shortDescription": "Create and maintain authoritative project intent.",
-    "longDescription": "Bootstrap an implementation-independent source of truth, then keep repository work aligned with its contracts and standing decisions.",
+    "shortDescription": "Give humans and agents a plain-English codebase.",
+    "longDescription": "Build a compact semantic twin of a repository so vibe coders can steer behavior in plain English and new agents can orient before targeted source reading.",
     "developerName": "Thomas",
     "category": "Productivity",
     "capabilities": [
@@ -27,8 +30,8 @@
     ],
     "websiteURL": "https://github.com/akiovl/project-intent",
     "defaultPrompt": [
-      "Bootstrap authoritative project intent for this repository.",
-      "Audit this change against the repository's project intent."
+      "Build a plain-English twin of this codebase.",
+      "Orient from project intent, then make this change."
     ]
   }
 }

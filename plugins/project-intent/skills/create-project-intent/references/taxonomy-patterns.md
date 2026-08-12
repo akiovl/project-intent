@@ -2,6 +2,8 @@
 
 Choose domains from the project's actual reasons to change. Combine or rename these patterns; do not copy all of them.
 
+Name domains in language a non-technical owner would naturally use. A vibe coder should be able to start with a desired outcome and locate the right behavior page without knowing framework, service, package, or directory names.
+
 ## Software product or service
 
 - experiences and workflows
@@ -82,3 +84,5 @@ Coverage entries may be guides, references, tutorials, policies, curricula, or p
 ## Contract sizing
 
 Keep one continuous stakeholder experience or coherent guarantee in one leaf. Split when parts have different reasons to change, owners of intent, triggers, failure models, or compatibility promises. Do not split merely because the implementation uses multiple files or services.
+
+Size for progressive disclosure: the entrypoint gives the whole-project model, maps route the reader, and leaves answer one coherent behavior question. Avoid both giant encyclopedic pages and file-by-file fragments.

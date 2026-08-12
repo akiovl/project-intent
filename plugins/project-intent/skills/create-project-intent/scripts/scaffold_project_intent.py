@@ -122,32 +122,49 @@ def main() -> int:
 
 > TODO: Replace every scaffold prompt before considering this library complete.
 
-This library is the plain-language source of truth for [PROJECT]. It defines current accepted intent independently of implementation.
+This is the plain-English twin of [PROJECT]: the quickest reliable way for a human or agent to understand what the project is, what people can do with it, how its meaningful parts connect, and what must remain true. It defines accepted meaning independently of implementation so readers can orient here before opening targeted source.
+
+## Project at a glance
+
+TODO: In one short paragraph, explain who this project serves, the problem it solves, the outcomes it promises, and the major capability areas. A cold-start reader should understand the project without scanning the repository.
 
 ## Start here
 
-1. [Project promise](./foundation/project-promise.md)
-2. [Language and concepts](./foundation/language-and-concepts.md)
-3. [Standing decisions](./foundation/standing-decisions.md)
-4. [Coverage map](./coverage-map.md)
-5. [Relationship map](./relationship-map.md)
-6. [Domain contracts](./DOMAINS_PATH/README.md)
+| If you need to understand or change… | Read… |
+| --- | --- |
+| Why the project exists, who it serves, or its boundaries | [Project promise](./foundation/project-promise.md) |
+| The ordinary words used across the project | [Language and concepts](./foundation/language-and-concepts.md) |
+| Rules that routine work must not accidentally undo | [Standing decisions](./foundation/standing-decisions.md) |
+| Everything the project currently promises or makes possible | [Capability map](./coverage-map.md) |
+| Parts whose behavior must be understood together | [Relationship map](./relationship-map.md) |
+| One specific capability, experience, output, or workflow | [Behavior library](./DOMAINS_PATH/README.md) |
 
-## Authority
+## How to use this before reading source
 
-TODO: State precedence, conflict handling, same-change maintenance, and what belongs outside this library.
+1. Read this page for the shared mental model.
+2. Follow the smallest relevant link above.
+3. Read linked related behavior only when the relationship map says it matters.
+4. Open source, tests, schemas, or runbooks only for the mechanics and evidence needed by the task.
+
+## Meaning and implementation
+
+Project intent owns accepted meaning. Source code and technical documentation own implementation mechanics. If they disagree, TODO: state the project's precedence, conflict-resolution rule, and same-change maintenance rule.
+
+Keep this entrypoint concise. Put detailed behavior in the linked pages instead of repeating it here.
 """.replace("DOMAINS_PATH", contract_rel.as_posix()),
-        intent_root / "coverage-map.md": """# Commitment coverage map
+        intent_root / "coverage-map.md": """# Capability map
 
-TODO: Directly link every current externally meaningful contract leaf and explain the coverage boundary.
+This is the skimmable map of everything the project currently promises, enables, publishes, or operates for a user or stakeholder. It is for fast orientation and routing, not implementation detail.
 
-## Current commitments
+TODO: Directly link every current behavior leaf and explain the coverage boundary. Group links by plain-English capability area so a vibe coder or new agent can choose where to read next without knowing source layout.
 
-- TODO: [Name](./DOMAINS_PATH/example.md) — one-line meaning and audience.
+## Current capabilities
+
+- TODO: [Capability or experience](./DOMAINS_PATH/example.md) — one sentence describing who it is for and the outcome it provides.
 """.replace("DOMAINS_PATH", contract_rel.as_posix()),
-        intent_root / "relationship-map.md": """# Cross-domain relationship map
+        intent_root / "relationship-map.md": """# Relationship map
 
-TODO: Link contracts that must be understood or changed together. Keep this intentionally small for a one-domain project.
+TODO: Link behavior pages whose meanings, guarantees, or user journeys must be understood or changed together. Explain the relationship in one sentence. Keep this map small enough to route a reader without forcing them to load unrelated context.
 """,
         intent_root / "foundation" / "README.md": """# Project foundation
 
@@ -159,13 +176,17 @@ TODO: Link contracts that must be understood or changed together. Keep this inte
 """,
         intent_root / "foundation" / "project-promise.md": """# Project promise
 
-## Purpose
+## In one sentence
 
-TODO: Describe why the project exists.
+TODO: State what the project does, for whom, and why it matters in ordinary language.
 
-## Stakeholders and outcomes
+## Problem and outcome
 
-TODO: Describe who relies on it and the outcomes it promises.
+TODO: Describe the problem people bring to this project and the outcome it promises.
+
+## Who it serves
+
+TODO: Describe the people or systems that rely on it and what each needs to understand.
 
 ## Scope and non-goals
 
@@ -175,7 +196,7 @@ TODO: State accepted boundaries and what the project deliberately does not promi
 """,
         intent_root / "foundation" / "language-and-concepts.md": """# Language and concepts
 
-TODO: Define canonical stakeholder-facing terms, distinctions, and avoided ambiguous language.
+TODO: Define the small shared vocabulary a non-technical owner, contributor, and agent should use to discuss the project consistently. Prefer ordinary language. Explain easily confused distinctions and words the project deliberately avoids.
 
 [Project foundation](./README.md) · [Project intent](../README.md)
 """,
@@ -185,11 +206,13 @@ TODO: Record only protected rules that must not change incidentally. State that 
 
 [Project foundation](./README.md) · [Project intent](../README.md)
 """,
-        intent_root.joinpath(*contract_rel.parts) / "README.md": """# Domain contracts
+        intent_root.joinpath(*contract_rel.parts) / "README.md": """# Behavior library
 
-TODO: Replace this starter index with domains based on real reasons intent changes. Link every domain index and contract leaf.
+This library explains the project's meaningful behavior in plain English. Organize it by the questions people ask and the reasons behavior changes, not by source directories, frameworks, services, or teams.
 
-[Project intent](PROJECT_INTENT_LINK) · [Coverage map](COVERAGE_LINK) · [Relationship map](RELATIONSHIPS_LINK)
+TODO: Replace this starter index with real capability areas. For each area, say what it covers and link its behavior pages. A reader should be able to move from a product idea to the right page without knowing the implementation.
+
+[Project intent](PROJECT_INTENT_LINK) · [Capability map](COVERAGE_LINK) · [Relationship map](RELATIONSHIPS_LINK)
 """.replace("PROJECT_INTENT_LINK", project_intent_link)
         .replace("COVERAGE_LINK", coverage_link)
         .replace("RELATIONSHIPS_LINK", relationships_link),
@@ -216,7 +239,7 @@ TODO: Replace this starter index with domains based on real reasons intent chang
     print(f"Created project-intent scaffold at {intent_root}")
     print(f"Created manifest at {manifest_path}")
     print(f"Installed validator at {checker_path}")
-    print("Replace all TODO and bracketed scaffold text, tailor domains, then run the validator.")
+    print("Replace all TODO and bracketed scaffold text, build the plain-English project model, tailor capability areas, then run the validator.")
     return 0
 
 

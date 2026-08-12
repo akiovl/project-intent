@@ -54,6 +54,16 @@ class ScaffoldProjectIntentTests(unittest.TestCase):
             manifest = json.loads((repository / ".project-intent.json").read_text())
             self.assertEqual(manifest["contractRoots"], ["domains"])
 
+            entrypoint = (repository / "docs" / "project-intent" / "README.md").read_text()
+            coverage = (repository / "docs" / "project-intent" / "coverage-map.md").read_text()
+            behavior_index = (
+                repository / "docs" / "project-intent" / "domains" / "README.md"
+            ).read_text()
+            self.assertIn("plain-English twin", entrypoint)
+            self.assertIn("How to use this before reading source", entrypoint)
+            self.assertIn("# Capability map", coverage)
+            self.assertIn("# Behavior library", behavior_index)
+
             checker = repository / "scripts" / "check-project-intent.py"
             self.assertTrue(checker.is_file())
             self.assertTrue(checker.stat().st_mode & stat.S_IXUSR)

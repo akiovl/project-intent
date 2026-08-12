@@ -4,7 +4,7 @@ Use this matrix when a request's intent blast radius is unclear.
 
 | Change | Intent areas to inspect | Common secondary areas |
 | --- | --- | --- |
-| Add or remove an externally visible surface, command, endpoint, package, document type, report, dataset, or operator workflow | Coverage map, specific contract, relationship map | Navigation, API/reference docs, release docs, examples, tests |
+| Add or remove an externally visible surface, command, endpoint, package, document type, report, dataset, or operator workflow | Capability map, specific behavior page, relationship map | Navigation, API/reference docs, release docs, examples, tests |
 | Change an action, input, output, save/commit point, default, error, permission, or recovery path | Specific contract and linked guarantees | Help text, schemas, validation, tests, runbooks |
 | Rename a user- or stakeholder-facing concept | Language, every affected contract, coverage and relationships | Code symbols where useful, docs, examples, analytics labels |
 | Change access, privacy, safety, trust, retention, or destructive behavior | Foundation, standing decisions, affected contracts | Security docs, policies, migrations, support and operations |
@@ -23,5 +23,6 @@ Before calling an edit meaning-neutral, ask:
 3. Did a default, boundary, term, permission, error, recovery path, or guarantee change?
 4. Did coverage gain or lose a current entry?
 5. Would an informed owner describe the project differently after this change?
+6. Would the entrypoint or capability map now route a cold-start reader incorrectly?
 
 Any “yes” usually requires an intent update. Pure implementation substitutions with identical observable meaning do not.

@@ -1,6 +1,6 @@
 interface:
   display_name: "Maintain Project Intent"
-  short_description: "Keep project work aligned with authoritative intent"
-  default_prompt: "Use $maintain-project-intent to handle this project request in line with its authoritative intent."
+  short_description: "Keep the plain-English codebase current"
+  default_prompt: "Use $maintain-project-intent to orient from the plain-English codebase, then make this change without letting it drift."
 policy:
   allow_implicit_invocation: true
